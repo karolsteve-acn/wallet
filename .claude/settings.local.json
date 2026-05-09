@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(C:/Users/TCHATCS/.claude/plugins/cache/claude-plugins-official/superpowers/5.1.0/skills/brainstorming/scripts/start-server.sh *)",
+      "Bash(npm create *)",
+      "Bash(npx create-vite@latest . --template react-ts)",
+      "Bash(npx create-vite@latest *)",
+      "Bash(yes)",
+      "Bash(npm install *)",
+      "Bash(npx tailwindcss *)",
+      "Bash(/c/Users/TCHATCS/wallet/node_modules/.bin/tailwindcss init *)",
+      "Bash(./node_modules/.bin/tailwindcss init *)",
+      "Bash(npm run *)"
+    ]
+  }
+}
