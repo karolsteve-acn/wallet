@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { generateEthWallet, getEthAddress, signAndBroadcastEth } from './ethereum'
+import { generateEthWallet, getEthAddress } from './ethereum'
 
 describe('ethereum crypto', () => {
   it('generates a wallet with address and private key', () => {

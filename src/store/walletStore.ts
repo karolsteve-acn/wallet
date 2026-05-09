@@ -22,7 +22,7 @@ interface WalletState {
 
 export const useWalletStore = create<WalletState>()(
   persist(
-    (set, get) => ({
+    (set) => ({
       accounts: [],
       activeAccountId: null,
       balances: null,

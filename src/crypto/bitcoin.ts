@@ -44,18 +44,18 @@ export async function signAndBroadcastBtc(
       index: utxo.vout,
       witnessUtxo: {
         script: bitcoin.payments.p2wpkh({ pubkey: Buffer.from(keyPair.publicKey) }).output!,
-        value: utxo.value,
+        value: BigInt(utxo.value),
       },
     })
   }
 
-  psbt.addOutput({ address: toAddress, value: amountSatoshis })
+  psbt.addOutput({ address: toAddress, value: BigInt(amountSatoshis) })
 
   const totalInput = utxos.reduce((sum, u) => sum + u.value, 0)
   const fee = 1000 // satoshis — estimated fee
   const change = totalInput - amountSatoshis - fee
   if (change > 546 && fromAddress) {
-    psbt.addOutput({ address: fromAddress, value: change })
+    psbt.addOutput({ address: fromAddress, value: BigInt(change) })
   }
 
   psbt.signAllInputs(keyPair)
