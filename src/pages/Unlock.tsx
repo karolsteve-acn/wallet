@@ -11,6 +11,13 @@ interface Props {
 
 type Mode = 'choice' | 'create' | 'import' | 'unlock'
 
+const ShieldIcon = () => (
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--gold)' }}>
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+    <path d="m9 12 2 2 4-4"/>
+  </svg>
+)
+
 export function Unlock({ onUnlocked }: Props) {
   const { accounts, addAccount } = useWalletStore()
   const [mode, setMode] = useState<Mode>(accounts.length > 0 ? 'unlock' : 'choice')
@@ -22,7 +29,7 @@ export function Unlock({ onUnlocked }: Props) {
   const [loading, setLoading] = useState(false)
 
   async function handleCreate() {
-    if (!password || password.length < 8) { setError('Mot de passe min. 8 caractères'); return }
+    if (!password || password.length < 8) { setError('Mot de passe minimum 8 caractères'); return }
     setLoading(true); setError('')
     try {
       const eth = generateEthWallet()
@@ -43,7 +50,7 @@ export function Unlock({ onUnlocked }: Props) {
   }
 
   async function handleImport() {
-    if (!password || password.length < 8) { setError('Mot de passe min. 8 caractères'); return }
+    if (!password || password.length < 8) { setError('Mot de passe minimum 8 caractères'); return }
     if (!ethKey && !btcKey) { setError('Fournir au moins une clé privée'); return }
     setLoading(true); setError('')
     try {
@@ -78,46 +85,120 @@ export function Unlock({ onUnlocked }: Props) {
     }
   }
 
-  const inputClass = 'w-full bg-gray-800 border border-gray-700 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500'
-  const btnClass = 'w-full bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors disabled:opacity-50'
-
   return (
-    <div className="w-full max-w-sm px-4">
-      <h1 className="text-3xl font-bold text-center mb-8">🔐 Mon Wallet</h1>
+    <div style={{
+      width: '400px',
+      padding: '48px 40px',
+      background: 'var(--surface-1)',
+      border: '1px solid var(--border)',
+      borderRadius: '20px',
+      position: 'relative',
+      zIndex: 1,
+    }}>
+      {/* Header */}
+      <div style={{ textAlign: 'center', marginBottom: '36px' }}>
+        <div style={{ display: 'inline-flex', padding: '16px', background: 'var(--gold-glow)', borderRadius: '50%', marginBottom: '16px', border: '1px solid rgba(201,168,76,0.2)' }}>
+          <ShieldIcon />
+        </div>
+        <h1 style={{ fontFamily: '"DM Serif Display", serif', fontSize: '1.75rem', fontWeight: 400, margin: '0 0 6px', color: 'var(--text-primary)' }}>
+          MonWallet
+        </h1>
+        <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', margin: 0 }}>
+          {mode === 'unlock' ? `Bienvenue, ${accounts[0]?.name}` :
+           mode === 'create' ? 'Créer un nouveau portefeuille' :
+           mode === 'import' ? 'Importer une clé existante' :
+           'Portefeuille multi-chaîne sécurisé'}
+        </p>
+      </div>
 
+      {/* Choice */}
       {mode === 'choice' && (
-        <div className="space-y-3">
-          <button className={btnClass} onClick={() => setMode('create')}>Créer un nouveau wallet</button>
-          <button className="w-full border border-gray-700 hover:border-gray-500 text-gray-300 px-6 py-3 rounded-lg font-semibold transition-colors" onClick={() => setMode('import')}>Importer une clé existante</button>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <button className="btn-primary" style={{ padding: '12px', width: '100%' }} onClick={() => setMode('create')}>
+            Créer un nouveau wallet
+          </button>
+          <button className="btn-ghost" style={{ padding: '12px', width: '100%' }} onClick={() => setMode('import')}>
+            Importer une clé existante
+          </button>
         </div>
       )}
 
+      {/* Create / Import */}
       {(mode === 'create' || mode === 'import') && (
-        <div className="space-y-4">
-          <input className={inputClass} placeholder="Nom du compte" value={accountName} onChange={e => setAccountName(e.target.value)} />
-          <input className={inputClass} type="password" placeholder="Mot de passe (min. 8 caractères)" value={password} onChange={e => setPassword(e.target.value)} />
-          {mode === 'import' && <>
-            <input className={inputClass} placeholder="Clé privée ETH (0x...)" value={ethKey} onChange={e => setEthKey(e.target.value)} />
-            <input className={inputClass} placeholder="Clé privée BTC (WIF)" value={btcKey} onChange={e => setBtcKey(e.target.value)} />
-          </>}
-          {error && <p className="text-red-400 text-sm">{error}</p>}
-          <button className={btnClass} onClick={mode === 'create' ? handleCreate : handleImport} disabled={loading}>
-            {loading ? 'Chargement...' : mode === 'create' ? 'Créer le wallet' : 'Importer'}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <input
+            className="input-field"
+            placeholder="Nom du compte"
+            value={accountName}
+            onChange={e => setAccountName(e.target.value)}
+          />
+          <input
+            className="input-field"
+            type="password"
+            placeholder="Mot de passe (min. 8 caractères)"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+          />
+          {mode === 'import' && (
+            <>
+              <input className="input-field" placeholder="Clé privée ETH (0x…)" value={ethKey} onChange={e => setEthKey(e.target.value)} />
+              <input className="input-field" placeholder="Clé privée BTC (WIF)" value={btcKey} onChange={e => setBtcKey(e.target.value)} />
+            </>
+          )}
+          {error && (
+            <p style={{ color: 'var(--red)', fontSize: '0.8rem', margin: 0, padding: '8px 12px', background: 'rgba(255,107,107,0.08)', borderRadius: '6px', border: '1px solid rgba(255,107,107,0.15)' }}>
+              {error}
+            </p>
+          )}
+          <button
+            className="btn-primary"
+            style={{ padding: '12px', width: '100%', marginTop: '4px' }}
+            onClick={mode === 'create' ? handleCreate : handleImport}
+            disabled={loading}
+          >
+            {loading ? 'Chargement…' : mode === 'create' ? 'Créer le wallet' : 'Importer'}
           </button>
-          <button className="w-full text-gray-500 text-sm" onClick={() => setMode('choice')}>Retour</button>
+          <button
+            style={{ background: 'none', border: 'none', color: 'var(--text-dim)', fontSize: '0.8rem', cursor: 'pointer', padding: '4px' }}
+            onClick={() => setMode('choice')}
+          >
+            ← Retour
+          </button>
         </div>
       )}
 
+      {/* Unlock */}
       {mode === 'unlock' && (
-        <div className="space-y-4">
-          <p className="text-gray-400 text-center text-sm">Bienvenue, {accounts[0]?.name}</p>
-          <input className={inputClass} type="password" placeholder="Mot de passe" value={password} onChange={e => setPassword(e.target.value)} onKeyDown={e => e.key === 'Enter' && handleUnlock()} />
-          {error && <p className="text-red-400 text-sm">{error}</p>}
-          <button className={btnClass} onClick={handleUnlock} disabled={loading}>
-            {loading ? 'Vérification...' : 'Déverrouiller'}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+          <input
+            className="input-field"
+            type="password"
+            placeholder="Mot de passe"
+            value={password}
+            onChange={e => setPassword(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && handleUnlock()}
+            autoFocus
+          />
+          {error && (
+            <p style={{ color: 'var(--red)', fontSize: '0.8rem', margin: 0, padding: '8px 12px', background: 'rgba(255,107,107,0.08)', borderRadius: '6px', border: '1px solid rgba(255,107,107,0.15)' }}>
+              {error}
+            </p>
+          )}
+          <button
+            className="btn-primary"
+            style={{ padding: '12px', width: '100%' }}
+            onClick={handleUnlock}
+            disabled={loading}
+          >
+            {loading ? 'Vérification…' : 'Déverrouiller'}
           </button>
         </div>
       )}
+
+      {/* Security note */}
+      <p style={{ color: 'var(--text-dim)', fontSize: '0.7rem', textAlign: 'center', marginTop: '24px', marginBottom: 0, lineHeight: 1.6 }}>
+        Vos clés restent chiffrées localement — elles ne quittent jamais votre appareil.
+      </p>
     </div>
   )
 }

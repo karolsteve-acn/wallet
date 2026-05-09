@@ -6,7 +6,7 @@ import topLevelAwait from 'vite-plugin-top-level-await'
 
 export default defineConfig({
   plugins: [wasm(), topLevelAwait(), react(), nodePolyfills()],
-  test: {
+test: {
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],

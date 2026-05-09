@@ -15,7 +15,24 @@ export function CopyButton({ text, className = '' }: Props) {
   }
 
   return (
-    <button onClick={copy} className={`text-xs px-2 py-1 rounded transition-colors ${copied ? 'bg-green-700 text-white' : 'bg-gray-700 hover:bg-gray-600 text-gray-300'} ${className}`}>
+    <button
+      onClick={copy}
+      className={className}
+      style={{
+        flexShrink: 0,
+        padding: '3px 10px',
+        borderRadius: '5px',
+        border: copied ? '1px solid rgba(62,207,142,0.3)' : '1px solid var(--border)',
+        background: copied ? 'rgba(62,207,142,0.08)' : 'var(--surface-3)',
+        color: copied ? 'var(--green)' : 'var(--text-dim)',
+        fontSize: '0.68rem',
+        cursor: 'pointer',
+        transition: 'all 0.15s',
+        fontFamily: '"DM Sans", sans-serif',
+        letterSpacing: '0.02em',
+        whiteSpace: 'nowrap',
+      }}
+    >
       {copied ? '✓ Copié' : 'Copier'}
     </button>
   )

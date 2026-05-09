@@ -28,6 +28,8 @@ export function getBtcAddress(privateKeyWIF: string): string {
   return wifToP2wpkhAddress(privateKeyWIF)
 }
 
+export { signAndBroadcastBtc as signAndBroadcastBtcRaw }
+
 export async function signAndBroadcastBtc(
   privateKeyWIF: string,
   toAddress: string,
