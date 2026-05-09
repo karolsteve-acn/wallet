@@ -33,7 +33,11 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white pb-16">
+    <div className="min-h-screen bg-gray-950 text-white pb-16 max-w-md mx-auto">
+      <header className="flex items-center justify-between px-4 py-3 border-b border-gray-800">
+        <span className="font-bold text-lg">🔐 MonWallet</span>
+        <button onClick={() => setUnlocked(false)} className="text-gray-500 hover:text-gray-300 text-sm">Verrouiller</button>
+      </header>
       {pages[tab]}
       <TabBar active={tab} onChange={setTab} />
     </div>
